@@ -1,24 +1,25 @@
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
-        HashMap<Integer,Integer> freq=new HashMap<>();
+        HashMap<Integer,Integer> count=new HashMap<>();
         int n=nums.length;
-        for(int num:nums){
-            freq.put(num,freq.getOrDefault(num,0)+1);
+        for(int i=0;i<n;i++){
+            count.put(nums[i],count.getOrDefault(nums[i],0)+1);
         }
-        Map<Integer,Integer> sortedMap=freq.entrySet()
-        .stream()
-        .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
-        .collect(Collectors.toMap(
-            Map.Entry::getKey,
-            Map.Entry::getValue,
-            (e1,e2)->e1,
-            LinkedHashMap::new
-        ));
         int res[]=new int[k];
-        int i=0;
-        for(Map.Entry<Integer,Integer> entry:sortedMap.entrySet()){
-            if(i<k){
-                res[i++]=entry.getKey();
+        List<Integer>[] bucket=new ArrayList[nums.length+1];
+        for(Map.Entry<Integer,Integer> entry:count.entrySet()){
+            int freq=entry.getValue();
+            int num=entry.getKey();
+            if(bucket[freq]==null){
+                bucket[freq]=new ArrayList<>();
+            }
+            bucket[freq].add(num);
+        }
+        int idx=0;
+        for(int i=nums.length;i>0 && idx<k;i--){
+            if(bucket[i]==null) continue;
+            for(int num:bucket[i]){
+                res[idx++]=num;
             }
         }
         return res;
