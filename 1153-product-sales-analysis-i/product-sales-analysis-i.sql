@@ -1,2 +1,4 @@
 # Write your MySQL query statement below
-SELECT p.product_name,s.year,s.price from sales s join product p on p.product_id=s.product_id;;
+SELECT b.product_name,a.year,a.price 
+FROM sales a JOIN product b
+ON a.product_id=b.product_id
